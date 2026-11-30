@@ -53,7 +53,7 @@ scripts/reset.sh run/04-boot3-qwen   # before every run: back to baseline on a f
 1. Reset to baseline on a new branch named after the issue and model.
 2. Give the assistant the issue text as the prompt.
 3. Let it work; you review, test and open the PR.
-4. CI decides whether the result is green. Record the run in the scoreboard.
+4. CI decides whether the result is green. Record the run in [`docs/results.md`](docs/results.md) (on `main`).
 
 ## Issues
 
