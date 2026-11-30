@@ -73,3 +73,4 @@ scripts/reset.sh run/04-boot3-qwen   # before every run: back to baseline on a f
 | 12 | Container images + OpenShift manifests | M |
 | 13 | Frontend unit tests | M |
 | 14 | RxJS deprecations | S |
+| 15 | Spring Boot 3 → 4.2 (after 04) | L |
