@@ -1,12 +1,10 @@
 #!/usr/bin/env bash
-# Reset the working copy to the baseline so the next demo run starts clean.
-# Usage: scripts/reset.sh [run-branch-name]
+# Start a demo run: a fresh branch created from the 'baseline' tag. 'main' is never touched,
+# so docs/results.md (which only lives on main) is never lost or seen by the assistant.
+# Usage: scripts/reset.sh run/<issue>-<who>-<model>     e.g. run/01-derek-qwen3.6-35b
 set -euo pipefail
 cd "$(dirname "$0")/.."
-git checkout -f main
-git reset --hard baseline
+BRANCH="${1:?usage: scripts/reset.sh run/<issue>-<who>-<model>}"
+git checkout -f -B "$BRANCH" baseline
 git clean -fdx -e .idea
-if [ "${1:-}" != "" ]; then
-  git checkout -b "$1"
-  echo "On fresh branch $1 from baseline."
-fi
+echo "On fresh branch $BRANCH from baseline. Run 'npm install' in frontend/ before building."
