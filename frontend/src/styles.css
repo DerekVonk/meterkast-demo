@@ -1,0 +1,7 @@
+body { font-family: system-ui, sans-serif; margin: 2rem; color: #222; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid #ddd; }
+a { color: #0b5cad; cursor: pointer; }
+.status-COMPLETE { color: #1a7f37; }
+.status-INCOMPLETE { color: #9a6700; }
+.status-INVALID { color: #cf222e; font-weight: bold; }

@@ -1,0 +1,19 @@
+<form (ngSubmit)="search()">
+  <label>Postcode <input name="postcode" [(ngModel)]="postcode" placeholder="1540AB"></label>
+  <button type="submit">Search</button>
+</form>
+<p *ngIf="error" class="status-INVALID">{{ error }}</p>
+<table>
+  <thead>
+    <tr><th>EAN</th><th>Address</th><th>Postcode</th><th>City</th><th>Readings</th></tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let m of meters">
+      <td><a [routerLink]="['/meters', m.ean]">{{ m.ean }}</a></td>
+      <td>{{ m.address }}</td>
+      <td>{{ m.postcode }}</td>
+      <td>{{ m.city }}</td>
+      <td>{{ m.readingCount }}</td>
+    </tr>
+  </tbody>
+</table>
